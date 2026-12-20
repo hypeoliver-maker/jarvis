@@ -1,0 +1,18 @@
+node_modules
+dist
+.env*
+*.log
+
+# personal portfolio exports - never commit
+data/*
+!data/README.md
+
+# desktop app build output
+release
+
+# downloaded local speech-to-text model weights (scripts/download-stt-model.mjs) - hundreds of MB, fetched on demand, never committed
+models/
+
+# copies of CLAUDE.md and .claude/skills/ (the single source of truth) that other tools recreate - never commit
+/AGENTS.md
+/.agents/

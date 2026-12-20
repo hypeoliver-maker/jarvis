@@ -1,0 +1,58 @@
+# Packaging for `npm run desktop:pack` (unpacked folder, fast) and `npm run desktop:dist` (installer + portable exe).
+appId: com.jarvis.dashboard
+productName: J.A.R.V.I.S.
+copyright: Copyright (c) J.A.R.V.I.S.
+artifactName: JARVIS-${version}-${os}-${arch}.${ext}
+
+directories:
+  output: release
+  buildResources: build
+
+# What ships: the built web app (dist/), the Electron main/preload, and the few Node-side modules the main process imports
+# (the data-folder import in server/, the import pipeline and route table in src/core and src/platform). No tests, no React source.
+files:
+  - dist/**
+  - electron/**
+  - server/**
+  - src/core/**
+  - src/platform/**
+  - build/icon.png
+  - package.json
+  - "!**/*.test.js"
+  - "!**/*.md"
+
+asar: true
+
+# Use the Electron that npm already downloaded instead of downloading and unzipping it again. This is faster, works offline once
+# installed, and avoids a Windows "EPERM rename" failure seen when extracting into a Desktop folder.
+electronDist: node_modules/electron/dist
+
+win:
+  icon: build/icon.png
+  # Unsigned build (no certificate): see scripts/no-sign.cjs
+  signtoolOptions:
+    sign: scripts/no-sign.cjs
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: J.A.R.V.I.S.
+  deleteAppDataOnUninstall: false # your portfolio data survives an uninstall
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.finance
+  target: dmg
+
+linux:
+  icon: build/icon.png
+  category: Office
+  target: AppImage

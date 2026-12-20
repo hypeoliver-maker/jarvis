@@ -1,0 +1,41 @@
+{
+  "name": "jarvis",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "JARVIS - Joint Automated Real-time Valuation & Investment System",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "import:check": "node scripts/import-portfolio.mjs",
+    "stt:model": "node scripts/download-stt-model.mjs",
+    "desktop:dev": "node scripts/desktop-dev.mjs",
+    "desktop": "npm run build && electron .",
+    "desktop:selftest": "npm run build && node scripts/desktop-selftest.mjs",
+    "desktop:icons": "electron scripts/make-icons.mjs",
+    "desktop:launch": "node scripts/launch-desktop.mjs",
+    "desktop:shortcut": "node scripts/make-shortcut.mjs",
+    "desktop:pack": "npm run build && electron-builder --dir",
+    "desktop:dist": "npm run build && electron-builder --win portable zip",
+    "desktop:installer": "npm run build && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@huggingface/transformers": "^4.3.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "electron": "^44.4.3",
+    "electron-builder": "^26.15.3",
+    "lucide-react": "^1.47.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "recharts": "^3.10.1",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.0",
+    "vitest": "^5.0.1"
+  },
+  "main": "electron/main.mjs",
+  "author": "J.A.R.V.I.S."
+}
